@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Provider Login | FayyaConnect{% endblock %}
+{% block content %}
+<section class="account-page">
+    <div class="account-side"><span>PROVIDER ACCESS</span><h1>Welcome back.</h1><p>Manage your public professional profile, photo, contact information, and directory details.</p></div>
+    <div class="account-card">
+        <div class="section-kicker">LOGIN</div><h2>Provider account</h2>
+        <form method="post">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <div class="field"><label>Professional email</label><input name="email" type="email" required autocomplete="email" placeholder="doctor@example.com"></div>
+            <div class="field"><label>Password</label><input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></div>
+            <button class="button button-dark full-width" type="submit">Log in</button>
+        </form>
+        <p class="account-switch">New to FayyaConnect? <a href="{{ url_for('register') }}">Create a provider profile →</a></p>
+    </div>
+</section>
+{% endblock %}

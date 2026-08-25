@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Review {{ doctor.full_name }} | FayyaConnect{% endblock %}
+{% block content %}
+<section class="admin-shell review-page">
+    <a class="arrow-link" href="{{ url_for('admin_dashboard') }}">← Back to admin dashboard</a>
+    <div class="review-hero">
+        <div class="review-photo">{% if doctor.photo %}<img src="{{ url_for('static',filename='uploads/'+doctor.photo) }}" alt="{{ doctor.full_name }}">{% else %}<span>No photo</span>{% endif %}</div>
+        <div><div class="section-kicker">PROVIDER REVIEW</div><h1>{{ doctor.full_name }}</h1><p>{{ doctor.title }} · {{ doctor.specialty }} · {{ doctor.city }}, {{ doctor.state }}</p><span class="status status-{{ doctor.verification_status }}">{{ doctor.verification_status|title }}</span></div>
+    </div>
+
+    {% if missing %}<div class="status-message warning-message"><strong>This profile is incomplete.</strong><ul>{% for item in missing %}<li>{{ item }}</li>{% endfor %}</ul></div>{% endif %}
+    {% if license_conflict %}<div class="status-message warning-message"><strong>Possible duplicate license.</strong><p>This license is already attached to approved provider #{{ license_conflict.id }}. Resolve the conflict before making a decision.</p></div>{% endif %}
+
+    <div class="review-details-grid">
+        <section class="review-detail-card"><span>Clinic / practice</span><strong>{{ doctor.clinic or 'Not provided' }}</strong></section>
+        <section class="review-detail-card"><span>Email</span><strong>{{ doctor.email }}</strong></section>
+        <section class="review-detail-card"><span>Phone</span><strong>{{ doctor.phone or 'Not provided' }}</strong></section>
+        <section class="review-detail-card"><span>Languages</span><strong>{{ doctor.languages }}</strong></section>
+        <section class="review-detail-card"><span>Afaan Oromo</span><strong>{{ doctor.oromo_level }}</strong></section>
+        <section class="review-detail-card"><span>License</span><strong>{{ doctor.license_state or '—' }} · {{ doctor.license_number or '—' }}</strong></section>
+    </div>
+
+    <section class="review-bio"><div class="section-kicker">BIOGRAPHY</div><p>{{ doctor.bio or 'No biography provided.' }}</p></section>
+
+    <div class="review-actions-grid">
+        <form method="post" action="{{ url_for('admin_approve',doctor_id=doctor.id) }}" class="decision-card approve-card">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <h2>Approve & publish</h2>
+            <p>Use this only after you have independently verified the professional credentials and identity.</p>
+            <textarea name="admin_notes" rows="4" placeholder="Optional internal note"></textarea>
+            <button class="button button-dark" type="submit" {% if missing or license_conflict or doctor.verification_status != 'pending' %}disabled{% endif %}>Approve provider →</button>
+        </form>
+        <form method="post" action="{{ url_for('admin_reject',doctor_id=doctor.id) }}" class="decision-card reject-card">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <h2>Request changes</h2>
+            <p>Explain what the provider needs to correct before resubmitting.</p>
+            <textarea name="admin_notes" rows="4" required placeholder="Required reason for changes"></textarea>
+            <button class="button button-outline danger-button" type="submit" {% if doctor.verification_status != 'pending' %}disabled{% endif %}>Return for changes →</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Delete Provider Account | FayyaConnect{% endblock %}
+{% block content %}
+<section class="delete-shell">
+    <div class="delete-card">
+        <div class="danger-kicker">PERMANENT ACTION</div>
+        <h1>Delete your FayyaConnect account?</h1>
+        <p>This permanently removes <strong>{{ doctor.full_name }}</strong>, the public provider profile, account login, and uploaded profile photo.</p>
+        <div class="delete-list"><div><span>01</span> Your provider profile disappears from search.</div><div><span>02</span> Your uploaded profile photo is deleted from this application.</div><div><span>03</span> You will need to create a new account to return.</div></div>
+        <form method="post">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <div class="field"><label>Current password</label><input name="password" type="password" required autocomplete="current-password" placeholder="Enter your password"></div>
+            <div class="field"><label>Type DELETE to confirm</label><input name="confirmation" required autocomplete="off" placeholder="DELETE"></div>
+            <div class="delete-actions"><a class="button button-outline" href="{{ url_for('dashboard') }}">Keep my account</a><button class="button button-danger" type="submit">Delete permanently</button></div>
+        </form>
+    </div>
+</section>
+{% endblock %}

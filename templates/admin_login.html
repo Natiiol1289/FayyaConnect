@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Admin Login | FayyaConnect{% endblock %}
+{% block content %}
+<section class="auth-shell">
+    <div class="auth-card">
+        <div class="section-kicker">ADMINISTRATION</div>
+        <h1>FayyaConnect admin</h1>
+        <p>Review provider submissions before they are published.</p>
+        {% if not admin_ready %}<div class="status-message warning-message">Admin access is not configured yet. Set <strong>ADMIN_EMAIL</strong> and <strong>ADMIN_PASSWORD</strong> before using this page.</div>{% endif %}
+        <form method="post" class="auth-form">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <div class="field"><label>Admin email</label><input type="email" name="email" required></div>
+            <div class="field"><label>Password</label><input type="password" name="password" required></div>
+            <button class="button button-dark full-button" type="submit">Sign in</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

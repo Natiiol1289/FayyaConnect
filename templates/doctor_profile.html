@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}{{ doctor.full_name }} | FayyaConnect{% endblock %}
+{% block content %}
+<section class="profile-shell">
+    <a class="back-link" href="{{ url_for('doctors') }}">← Return to directory</a>
+
+    <div class="profile-intro-grid">
+        <div class="profile-portrait">
+            {% if doctor.photo %}<img src="{{ url_for('static',filename='uploads/'+doctor.photo) }}" alt="{{ doctor.full_name }}">{% else %}<span>Photo not added</span>{% endif %}
+        </div>
+        <div class="profile-heading">
+            <div class="profile-meta"><span>{{ doctor.specialty }}</span><span>{{ doctor.city }}, {{ doctor.state }}</span></div>
+            <h1>{{ doctor.full_name }}</h1>
+            {% if doctor.clinic %}<p class="profile-clinic">{{ doctor.clinic }}</p>{% endif %}
+            <div class="status-row">
+                {% if doctor.verified %}<span class="status verified-status">Verified profile</span>{% else %}<span class="status pending-status">Verification pending</span>{% endif %}
+                {% if doctor.accepting %}<span class="status">Accepting new patients</span>{% endif %}
+                {% if doctor.telehealth %}<span class="status">Telehealth listed</span>{% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-content-grid">
+        <div class="profile-main-content">
+            <section class="profile-section"><div class="profile-section-label">01 / About</div><div><h2>About this provider</h2><p>{{ doctor.bio or 'This provider has not added a biography yet.' }}</p></div></section>
+            <section class="profile-section"><div class="profile-section-label">02 / Language</div><div><h2>Communication</h2><p>{{ doctor.languages }}</p><p class="subtle">Afaan Oromo proficiency: {{ doctor.oromo_level }}</p></div></section>
+            <section class="profile-section"><div class="profile-section-label">03 / Credentials</div><div><h2>Professional information</h2><dl class="profile-list"><div><dt>Professional title</dt><dd>{{ doctor.title or 'Not listed' }}</dd></div><div><dt>Specialty</dt><dd>{{ doctor.specialty }}</dd></div><div><dt>License state</dt><dd>{{ doctor.license_state or 'Not listed' }}</dd></div></dl></div></section>
+        </div>
+
+        <aside class="profile-contact">
+            <div class="section-kicker">CONTACT</div>
+            <h2>Continue with the provider</h2>
+            <p>FayyaConnect is a directory. Use the provider’s professional contact information to continue.</p>
+            {% if doctor.phone %}<a class="contact-line" href="tel:{{ doctor.phone }}"><span>Phone</span><strong>{{ doctor.phone }}</strong></a>{% endif %}
+            {% if doctor.website %}<a class="contact-line" href="{{ doctor.website }}" target="_blank" rel="noopener noreferrer"><span>Website</span><strong>Open practice website ↗</strong></a>{% endif %}
+            {% if doctor.clinic %}<div class="contact-line"><span>Practice</span><strong>{{ doctor.clinic }}</strong></div>{% endif %}
+            <div class="emergency-note"><strong>For emergencies</strong><p>Use local emergency services. FayyaConnect does not provide medical advice or emergency care.</p></div>
+        </aside>
+    </div>
+</section>
+{% endblock %}

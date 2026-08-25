@@ -1,0 +1,19 @@
+<article class="doctor-card">
+    <a class="card-media" href="{{ url_for('doctor_profile',doctor_id=doctor.id) }}">
+        {% if doctor.photo %}
+            <img src="{{ url_for('static',filename='uploads/'+doctor.photo) }}" alt="{{ doctor.full_name }}">
+        {% else %}
+            <div class="photo-placeholder"><span>Photo not added</span></div>
+        {% endif %}
+        {% if doctor.verified %}<span class="verification-tag">Verified</span>{% endif %}
+    </a>
+    <div class="card-content">
+        <div class="card-topline"><span>{{ doctor.specialty }}</span><span>{{ doctor.city }}, {{ doctor.state }}</span></div>
+        <h3><a href="{{ url_for('doctor_profile',doctor_id=doctor.id) }}">{{ doctor.full_name }}</a></h3>
+        <p class="card-languages">{{ doctor.languages }}</p>
+        <div class="card-footer">
+            <span>{% if doctor.telehealth %}Virtual + in-person{% else %}In-person care{% endif %}</span>
+            <a href="{{ url_for('doctor_profile',doctor_id=doctor.id) }}">Profile →</a>
+        </div>
+    </div>
+</article>

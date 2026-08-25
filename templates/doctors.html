@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Find Care | FayyaConnect{% endblock %}
+{% block content %}
+<section class="directory-hero">
+    <div class="section-kicker">FIND CARE</div>
+    <div class="directory-hero-row">
+        <h1>A directory built around how people actually search for care.</h1>
+        <p>Filter professional profiles by specialty, location, language, and telehealth availability.</p>
+    </div>
+</section>
+
+<section class="directory-shell">
+    <aside class="directory-sidebar">
+        <div class="filter-title"><span>Filters</span><a href="{{ url_for('doctors') }}">Reset</a></div>
+        <form method="get">
+            <div class="field"><label>Specialty</label><input name="specialty" value="{{ specialty }}" placeholder="e.g. Pediatrics"></div>
+            <div class="field"><label>Location</label><input name="location" value="{{ location }}" placeholder="City or state"></div>
+            <div class="field"><label>Language</label><select name="language"><option value="">Any language</option><option {% if language=='Afaan Oromo' %}selected{% endif %}>Afaan Oromo</option><option {% if language=='English' %}selected{% endif %}>English</option><option {% if language=='Amharic' %}selected{% endif %}>Amharic</option></select></div>
+            <label class="check"><input type="checkbox" name="telehealth" value="yes" {% if telehealth=='yes' %}checked{% endif %}> Include telehealth providers</label>
+            <button class="button button-dark full-width" type="submit">Apply filters</button>
+        </form>
+    </aside>
+
+    <div class="directory-results">
+        <div class="results-header">
+            <div><span class="result-count">{{ doctors|length }}</span><p>provider{% if doctors|length != 1 %}s{% endif %} found</p></div>
+            <a class="arrow-link" href="{{ url_for('register') }}">Create a provider profile →</a>
+        </div>
+        {% if doctors %}
+            <div class="doctor-grid directory-grid">{% for doctor in doctors %}{% include '_doctor_card.html' %}{% endfor %}</div>
+        {% else %}
+            <div class="empty-results"><span>NO MATCHES</span><h2>Nothing fits those filters yet.</h2><p>Try broadening the specialty, location, or language search.</p><a class="button button-outline" href="{{ url_for('doctors') }}">Clear filters</a></div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard | FayyaConnect{% endblock %}
+{% block content %}
+<section class="admin-shell">
+    <div class="admin-header">
+        <div><div class="section-kicker">ADMIN DASHBOARD</div><h1>Provider verification</h1><p>Only approved profiles appear in the public FayyaConnect directory.</p></div>
+        <form method="post" action="{{ url_for('admin_logout') }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="button button-outline" type="submit">Admin log out</button></form>
+    </div>
+
+    <div class="admin-stats">
+        <article><span>Pending review</span><strong>{{ pending|length }}</strong></article>
+        <article><span>Approved & public</span><strong>{{ approved|length }}</strong></article>
+        <article><span>Returned for changes</span><strong>{{ rejected|length }}</strong></article>
+    </div>
+
+    <section class="admin-section">
+        <div class="admin-section-title"><div><div class="section-kicker">REVIEW QUEUE</div><h2>Pending submissions</h2></div></div>
+        {% if pending %}
+            <div class="review-list">
+                {% for doctor in pending %}
+                    <a class="review-row" href="{{ url_for('admin_review',doctor_id=doctor.id) }}">
+                        <div class="review-thumb">{% if doctor.photo %}<img src="{{ url_for('static',filename='uploads/'+doctor.photo) }}" alt="">{% else %}<span>No photo</span>{% endif %}</div>
+                        <div><strong>{{ doctor.full_name }}</strong><span>{{ doctor.specialty }} · {{ doctor.city }}, {{ doctor.state }}</span></div>
+                        <div class="review-license"><small>License</small><strong>{{ doctor.license_state }} · {{ doctor.license_number }}</strong></div>
+                        <span class="arrow">Review →</span>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}<div class="empty-admin">No provider submissions are waiting for review.</div>{% endif %}
+    </section>
+
+    <section class="admin-section">
+        <div class="admin-section-title"><div><div class="section-kicker">PUBLIC DIRECTORY</div><h2>Approved providers</h2></div></div>
+        {% if approved %}<div class="review-list compact-list">{% for doctor in approved %}<a class="review-row" href="{{ url_for('admin_review',doctor_id=doctor.id) }}"><div><strong>{{ doctor.full_name }}</strong><span>{{ doctor.specialty }} · {{ doctor.city }}, {{ doctor.state }}</span></div><span class="status status-approved">Approved</span></a>{% endfor %}</div>{% else %}<div class="empty-admin">No providers have been approved yet.</div>{% endif %}
+    </section>
+</section>
+{% endblock %}

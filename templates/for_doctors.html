@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}For Providers | FayyaConnect{% endblock %}
+{% block content %}
+<section class="provider-page-hero">
+    <div class="section-kicker">FOR HEALTHCARE PROFESSIONALS</div>
+    <h1>Your professional profile should feel like <em>you</em>, not a listing in a spreadsheet.</h1>
+    <p>Build a FayyaConnect profile with your real photo, languages, practice information, availability, and professional background.</p>
+    <div class="hero-actions"><a class="button button-warm" href="{{ url_for('register') }}">Create your profile</a><a class="button button-text light-text" href="{{ url_for('login') }}">Already registered? Log in →</a></div>
+</section>
+
+<section class="provider-process">
+    <div class="process-intro"><div class="section-kicker">HOW IT WORKS</div><h2>Four steps from account to directory.</h2></div>
+    <ol>
+        <li><span>01</span><div><h3>Create your account</h3><p>Register with your professional email and a secure password.</p></div></li>
+        <li><span>02</span><div><h3>Build your profile</h3><p>Add specialty, location, languages, biography, clinic, and contact information.</p></div></li>
+        <li><span>03</span><div><h3>Add your own photo</h3><p>Upload a PNG, JPG, JPEG, or WEBP image directly from your device.</p></div></li>
+        <li><span>04</span><div><h3>Submit and pass review</h3><p>Your profile becomes discoverable only after a FayyaConnect administrator reviews and approves it.</p></div></li>
+    </ol>
+</section>
+
+<section class="verification-story"><div><div class="section-kicker">TRUST</div><h2>Verification should mean something.</h2></div><p>New accounts are <strong>private drafts</strong>. FayyaConnect only shows a verified status after the provider submits a complete profile and an administrator independently reviews the professional credentials.</p></section>
+{% endblock %}

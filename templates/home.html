@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}FayyaConnect | Care that speaks your language{% endblock %}
+{% block content %}
+<section class="home-hero">
+    <div class="hero-shell">
+        <div class="hero-kicker"><span></span> Oromo community healthcare directory</div>
+        <div class="hero-layout">
+            <div class="hero-message">
+                <h1>Care feels different when you feel <em>understood.</em></h1>
+                <p>FayyaConnect helps Oromo families discover healthcare professionals by language, specialty, location, and virtual-care availability.</p>
+                <div class="hero-actions">
+                    <a class="button button-dark" href="{{ url_for('doctors') }}">Explore providers <span>↗</span></a>
+                    <a class="button button-text" href="{{ url_for('register') }}">I’m a healthcare provider <span>→</span></a>
+                </div>
+            </div>
+
+            <div class="hero-note">
+                <span class="note-number">01</span>
+                <p><strong>Language is part of care.</strong> Search for professionals who list Afaan Oromo and other languages on their profiles.</p>
+            </div>
+        </div>
+
+        <form class="home-search" action="{{ url_for('doctors') }}" method="get">
+            <div class="search-intro">
+                <small>START HERE</small>
+                <strong>What kind of care are you looking for?</strong>
+            </div>
+            <label>
+                <span>Specialty</span>
+                <input name="specialty" placeholder="Family medicine">
+            </label>
+            <label>
+                <span>Location</span>
+                <input name="location" placeholder="City or state">
+            </label>
+            <label>
+                <span>Language</span>
+                <select name="language">
+                    <option value="">Any language</option>
+                    <option>Afaan Oromo</option>
+                    <option>English</option>
+                    <option>Amharic</option>
+                </select>
+            </label>
+            <button type="submit">Search <span>→</span></button>
+        </form>
+    </div>
+</section>
+
+<section class="home-principles">
+    <div class="principle"><span>01</span><div><h3>Search with context</h3><p>See language, location, specialty, telehealth, and availability in one place.</p></div></div>
+    <div class="principle"><span>02</span><div><h3>Profiles, not promises</h3><p>Providers control professional information on their listing while verification remains clearly labeled.</p></div></div>
+    <div class="principle"><span>03</span><div><h3>Connect directly</h3><p>Use the provider’s professional clinic, phone, or website information to continue care.</p></div></div>
+</section>
+
+<section class="provider-section">
+    <div class="section-title-row">
+        <div>
+            <div class="section-kicker">THE DIRECTORY</div>
+            <h2>Healthcare professionals on FayyaConnect</h2>
+        </div>
+        <a class="arrow-link" href="{{ url_for('doctors') }}">Browse directory <span>→</span></a>
+    </div>
+
+    {% if featured %}
+        <div class="doctor-grid">
+            {% for doctor in featured %}{% include '_doctor_card.html' %}{% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-directory">
+            <div class="empty-mark"><span></span><span></span></div>
+            <div>
+                <h3>The directory is opening.</h3>
+                <p>No provider profiles have been published yet. Healthcare professionals can create the first profiles directly through FayyaConnect.</p>
+            </div>
+            <a class="button button-warm" href="{{ url_for('register') }}">Create a provider profile</a>
+        </div>
+    {% endif %}
+</section>
+
+<section class="provider-invite">
+    <div class="invite-number">FC / 02</div>
+    <div>
+        <div class="section-kicker light-kicker">FOR HEALTHCARE PROFESSIONALS</div>
+        <h2>Make it easier for your community to find you.</h2>
+        <p>Create a professional listing with your own photo, specialty, languages, practice information, and availability.</p>
+    </div>
+    <a class="button button-light" href="{{ url_for('for_doctors') }}">How provider profiles work →</a>
+</section>
+{% endblock %}

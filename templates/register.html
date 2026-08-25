@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Create Provider Profile | FayyaConnect{% endblock %}
+{% block content %}
+<section class="registration-shell">
+    <div class="registration-intro"><div class="section-kicker">JOIN FAYYACONNECT</div><h1>Create your provider account.</h1><p>Start with the essentials. After registration, you can add your own photo, biography, clinic, license information, phone number, website, and availability.</p><div class="registration-note"><strong>Email notifications</strong><p>We’ll use your professional email for account confirmations and important profile-change notifications once email delivery is connected.</p></div></div>
+    <div class="registration-card">
+        <form method="post">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <div class="form-two"><div class="field"><label>Full name *</label><input name="full_name" maxlength="120" required placeholder="Dr. Full Name"></div><div class="field"><label>Professional title</label><input name="title" maxlength="60" value="MD" placeholder="MD, DO, DDS, NP..."></div></div>
+            <div class="form-two"><div class="field"><label>Specialty *</label><input name="specialty" maxlength="120" required placeholder="Family Medicine"></div><div class="field"><label>Languages</label><input name="languages" maxlength="250" value="Afaan Oromo, English"></div></div>
+            <div class="form-two"><div class="field"><label>City *</label><input name="city" maxlength="100" required placeholder="City"></div><div class="field"><label>State *</label><input name="state" maxlength="80" required placeholder="State"></div></div>
+            <div class="form-two"><div class="field"><label>Professional email *</label><input name="email" maxlength="150" type="email" required autocomplete="email" placeholder="doctor@example.com"></div><div class="field"><label>Password *</label><input name="password" type="password" minlength="12" required autocomplete="new-password" placeholder="12+ characters with a letter and number"></div></div>
+            <label class="check"><input type="checkbox" name="telehealth"> I offer telehealth through my practice</label>
+            <div class="form-note">New provider accounts begin as a <strong>private draft</strong>. Registration never publishes a profile.</div>
+            <button class="button button-dark full-width" type="submit">Create provider account</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

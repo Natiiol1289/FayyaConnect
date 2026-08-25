@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Provider Dashboard | FayyaConnect{% endblock %}
+{% block content %}
+<section class="dashboard-shell">
+    <div class="dashboard-header">
+        <div>
+            <div class="section-kicker">PROVIDER DASHBOARD</div>
+            <h1>{{ doctor.full_name }}</h1>
+            <p>Your profile stays private until it is complete, submitted, and approved.</p>
+        </div>
+        <div class="dashboard-actions">
+            <a class="button button-outline" href="{{ url_for('doctor_profile',doctor_id=doctor.id) }}">Preview profile</a>
+            <a class="button button-dark" href="{{ url_for('edit_profile') }}">Edit profile</a>
+        </div>
+    </div>
+
+    <section class="verification-flow-card">
+        <div class="verification-flow-head">
+            <div>
+                <div class="section-kicker">PUBLICATION STATUS</div>
+                <h2>
+                    {% if doctor.verification_status == 'approved' %}Approved & public
+                    {% elif doctor.verification_status == 'pending' %}Pending verification
+                    {% elif doctor.verification_status == 'rejected' %}Changes requested
+                    {% else %}Private draft{% endif %}
+                </h2>
+            </div>
+            <span class="status status-{{ doctor.verification_status }}">
+                {{ doctor.verification_status|title }}
+            </span>
+        </div>
+
+        <div class="workflow-steps">
+            <div class="workflow-step active"><span>1</span><strong>Create account</strong><small>Complete</small></div>
+            <div class="workflow-step {% if not missing %}active{% endif %}"><span>2</span><strong>Complete profile</strong><small>{% if missing %}{{ missing|length }} required item{% if missing|length != 1 %}s{% endif %} left{% else %}Complete{% endif %}</small></div>
+            <div class="workflow-step {% if doctor.verification_status in ['pending','approved'] %}active{% endif %}"><span>3</span><strong>Submit</strong><small>{% if doctor.verification_status in ['pending','approved'] %}Submitted{% else %}Not submitted{% endif %}</small></div>
+            <div class="workflow-step {% if doctor.verification_status == 'approved' %}active{% endif %}"><span>4</span><strong>Admin review</strong><small>{% if doctor.verification_status == 'approved' %}Approved{% elif doctor.verification_status == 'rejected' %}Changes requested{% elif doctor.verification_status == 'pending' %}In review{% else %}Waiting{% endif %}</small></div>
+        </div>
+
+        {% if doctor.verification_status == 'approved' %}
+            <div class="status-message success-message">Your profile is visible in the public directory.</div>
+        {% elif doctor.verification_status == 'pending' %}
+            <div class="status-message">Your profile is private while FayyaConnect reviews the submitted information.</div>
+        {% elif doctor.verification_status == 'rejected' %}
+            <div class="status-message warning-message">
+                <strong>Changes are needed before publication.</strong>
+                {% if doctor.admin_notes %}<p>{{ doctor.admin_notes }}</p>{% endif %}
+            </div>
+        {% elif missing %}
+            <div class="status-message warning-message">
+                <strong>Complete these required items before submitting:</strong>
+                <ul>{% for item in missing %}<li>{{ item }}</li>{% endfor %}</ul>
+            </div>
+        {% else %}
+            <form method="post" action="{{ url_for('submit_profile') }}" class="submit-verification-form">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                <div><strong>Your profile is complete.</strong><p>Submit it for administrator review. It will remain private until approved.</p></div>
+                <button class="button button-warm" type="submit">Submit for verification →</button>
+            </form>
+        {% endif %}
+    </section>
+
+    <div class="dashboard-layout">
+        <section class="dashboard-identity">
+            <div class="dashboard-photo">{% if doctor.photo %}<img src="{{ url_for('static',filename='uploads/'+doctor.photo) }}" alt="{{ doctor.full_name }}">{% else %}<span>No photo added</span>{% endif %}</div>
+            <div><h2>{{ doctor.full_name }}</h2><p>{{ doctor.specialty }}</p><small>{{ doctor.city }}, {{ doctor.state }}</small></div>
+        </section>
+
+        <div class="dashboard-panels">
+            <article><span>PROFILE</span><h3>{% if not missing %}Complete{% else %}Incomplete{% endif %}</h3><p>{% if missing %}Finish all required professional information before submitting.{% else %}All required profile information is present.{% endif %}</p></article>
+            <article><span>LANGUAGES</span><h3>{{ doctor.languages }}</h3><p>These languages will become searchable after the profile is approved.</p></article>
+            <article><span>EMAIL NOTIFICATIONS</span><h3>{{ doctor.email }}</h3><p>{% if email_delivery_ready %}Status notifications are sent here.{% else %}This address is saved. Email delivery begins once SMTP is connected.{% endif %}</p></article>
+        </div>
+    </div>
+
+    <section class="account-management">
+        <div><div class="section-kicker">ACCOUNT</div><h2>Profile and account controls</h2><p>Edit your professional information or permanently remove your account.</p></div>
+        <div class="management-actions"><a href="{{ url_for('edit_profile') }}">Edit profile <span>→</span></a><a class="danger-link" href="{{ url_for('delete_account') }}">Delete account <span>→</span></a></div>
+    </section>
+</section>
+{% endblock %}

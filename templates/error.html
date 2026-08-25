@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ code }} | FayyaConnect{% endblock %}
+{% block content %}
+<section class="auth-shell">
+    <div class="auth-card">
+        <div class="section-kicker">ERROR {{ code }}</div>
+        <h1>{{ title }}</h1>
+        <p>{{ message }}</p>
+        <a class="button button-dark" href="{{ url_for('home') }}">Return home</a>
+    </div>
+</section>
+{% endblock %}
